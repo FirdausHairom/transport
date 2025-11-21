@@ -19,7 +19,7 @@ app.use("/stock", stockRoutes);
 
 // Health check
 app.get("/", (req, res) => {
-    res.send("Transport Scheduler API is running ✔️");
+    res.send("Transport Scheduler API is running.. Wiieehhuuu ✔️");
 });
 
 module.exports = app;
