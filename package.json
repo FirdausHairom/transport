@@ -1,0 +1,21 @@
+{
+  "name": "transport-scheduler-api",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "lint": "echo no linter configured",
+    "test": "echo no tests configured"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "firebase-admin": "^11.10.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

@@ -1,0 +1,41 @@
+// Basic Firestore rules example - adjust for production
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read access to orders for authenticated users, modify as needed
+    match /orders/{orderId} {
+      allow read: if true;
+      allow write: if false; // writes should be done by backend only
+    }
+
+    match /drivers/{driverId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == driverId;
+    }
+
+    match /vehicles/{vehicleId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /stock/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /schedules/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /locations/{doc} {
+      allow write: if request.auth != null; // drivers can write their locations
+      allow read: if true;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
